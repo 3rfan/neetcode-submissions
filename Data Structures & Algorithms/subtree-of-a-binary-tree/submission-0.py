@@ -1,0 +1,30 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+# 
+# Time: O(m * n), m,n = size of root and subroot
+# Space: O(h), h = height of root 
+
+class Solution:   
+    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:
+
+        if not subRoot:
+            return True
+
+        # perform a "is same tree algorithm" using helper function
+        def isSameTree(a: TreeNode | None, b: TreeNode | None) -> bool:
+            if (not a) and (not b):
+                return True
+
+            if (a and not b) or (b and not a):
+                return False
+
+            if a.val != b.val:
+                return False
+
+            return isSameTree(a.left, b.left) and isSameTree(a.right, b.right)
+
+        return (isSameTree(root, subRoot) or isSameTree(root.left, subRoot) or isSameTree(root.right, subRoot))
